@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IBAN Bilgileri</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f0;--card:#fff;--text:#111;--muted:#5d6b64;--green:#238a56;--soft:#e8f4ed;--line:#e3e8e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07120d;--card:#12201a;--text:#f2f6f4;--muted:#93a69b;--green:#2fa56a;--soft:#1b3027;--line:#26382f}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.card{width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:28px 20px 20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.ic{width:84px;height:84px;border-radius:50%;background:var(--green);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(35,138,86,.35)}
+.lbl{color:var(--muted);font-size:17px;margin-bottom:22px}
+.iban{font-weight:800;font-size:clamp(17px,5.4vw,22px);letter-spacing:.3px;margin-bottom:18px;word-spacing:2px}
+button,a.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none}
+.main{background:var(--green);color:#fff}
+.out{background:transparent;color:var(--green);border:2px solid var(--green)!important;margin-top:12px}
+.out2{background:transparent;color:var(--text);border:1.5px solid var(--line)!important;margin-top:10px}
+.rows{margin-top:20px}
+.row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--muted);font-size:14px}
+.row span{font-size:19px;font-weight:600}
+.cp{width:48px;height:48px;padding:0;border-radius:14px;background:var(--soft);color:var(--green);flex:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 20px;border-radius:30px;font-size:15px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="list" style="display:contents"></div>
+<div class="toast" id="t"></div>
+<script>
+var ACC=[
+ {iban:"TR76 0006 4000 0017 3060 5464 21",name:"Furkan Cem Çıkla",bank:"İş Bankası"},
+ {iban:"TR41 0006 4000 0017 3060 3147 36",name:"Recep Çıkla",bank:"İş Bankası"}
+];
+var COPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+var DB='<svg style="width:40px;height:40px;color:#fff" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>';
+function all(a){return "IBAN: "+a.iban+"\nHesap sahibi: "+a.name+"\nBanka: "+a.bank}
+var h="";
+ACC.forEach(function(a,i){
+ h+='<div class="card"><div class="ic">'+DB+'</div><div class="lbl">IBAN bilgileri</div>'+
+ '<div class="iban">'+a.iban+'</div>'+
+ '<button class="main" data-i="'+i+'" data-k="iban">'+COPY+'IBAN’ı kopyala</button>'+
+ '<div class="rows"><div class="row"><div><small>Hesap sahibi</small><span>'+a.name+'</span></div><button class="cp" aria-label="Kopyala" data-i="'+i+'" data-k="name">'+COPY+'</button></div>'+
+ '<div class="row"><div><small>Banka</small><span>'+a.bank+'</span></div><button class="cp" aria-label="Kopyala" data-i="'+i+'" data-k="bank">'+COPY+'</button></div></div>'+
+ '<a class="b out" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(all(a))+'">WhatsApp’ta paylaş</a>'+
+ '<button class="out2" data-i="'+i+'" data-k="all">Tümünü kopyala</button></div>';
+});
+document.getElementById("list").innerHTML=h;
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button[data-k]");if(!b)return;
+ var a=ACC[b.dataset.i],k=b.dataset.k;
+ cp(k==="all"?all(a):a[k],k==="iban"?"IBAN kopyalandı":k==="all"?"Tümü kopyalandı":"Kopyalandı");
+});
+function toast(m){var t=document.getElementById("t");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},1800)}
+function fb(s){var a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+function cp(s,m){
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(function(){toast(m)},function(){fb(s);toast(m)})}
+ else{fb(s);toast(m)}
+}
+</script>
+</body>
+</html>
