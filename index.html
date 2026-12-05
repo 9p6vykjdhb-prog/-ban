@@ -3,59 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IBAN Bilgileri</title>
+<meta name="theme-color" content="#0a1626">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<title>Karadeniz Oto Elektronik | Ödeme Bilgileri</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef3f0;--card:#fff;--text:#111;--muted:#5d6b64;--green:#238a56;--soft:#e8f4ed;--line:#e3e8e5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07120d;--card:#12201a;--text:#f2f6f4;--muted:#93a69b;--green:#2fa56a;--soft:#1b3027;--line:#26382f}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-body{padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.card{width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:28px 20px 20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}
-.ic{width:84px;height:84px;border-radius:50%;background:var(--green);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(35,138,86,.35)}
-.lbl{color:var(--muted);font-size:17px;margin-bottom:22px}
-.iban{font-weight:800;font-size:clamp(17px,5.4vw,22px);letter-spacing:.3px;margin-bottom:18px;word-spacing:2px}
-button,a.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none}
-.main{background:var(--green);color:#fff}
-.out{background:transparent;color:var(--green);border:2px solid var(--green)!important;margin-top:12px}
-.out2{background:transparent;color:var(--text);border:1.5px solid var(--line)!important;margin-top:10px}
-.rows{margin-top:20px}
-.row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-top:1px solid var(--line)}
-.row small{display:block;color:var(--muted);font-size:14px}
-.row span{font-size:19px;font-weight:600}
-.cp{width:48px;height:48px;padding:0;border-radius:14px;background:var(--soft);color:var(--green);flex:none}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 20px;border-radius:30px;font-size:15px;opacity:0;transition:.25s;pointer-events:none}
+:root{--navy:#0a1626;--navy2:#10233b;--card:#fff;--ink:#0f1e33;--muted:#6b7a8f;--line:#e6ebf2;--gold:#f0a81e;--gold2:#d98f08}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;font-family:"Plus Jakarta Sans",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:#eef2f7;color:var(--ink)}
+.hero{background:linear-gradient(165deg,var(--navy2),var(--navy));color:#fff;text-align:center;padding:calc(30px + env(safe-area-inset-top,0px)) 20px 62px;border-radius:0 0 30px 30px}
+h1{margin:0;font-family:"Montserrat","Plus Jakarta Sans",-apple-system,sans-serif;text-align:center;line-height:1}
+h1 .a{display:block;font-size:clamp(24px,7.2vw,34px);font-weight:800;letter-spacing:2px;color:#fff;white-space:nowrap}
+h1 .b{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-size:clamp(11px,3.4vw,14px);font-weight:600;letter-spacing:6px;color:var(--gold)}
+h1 .b::before,h1 .b::after{content:"";height:1.5px;width:34px;background:linear-gradient(90deg,transparent,var(--gold))}
+h1 .b::after{transform:scaleX(-1)}
+.wrap{max-width:440px;margin:-44px auto 0;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.ttl{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;margin:0 6px 10px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 28px rgba(10,22,38,.10)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bank{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.ok{font-size:11px;font-weight:700;color:#1b8a4f;background:#e6f6ed;padding:4px 10px;border-radius:20px}
+.lb{font-size:12px;color:var(--muted);margin-bottom:2px}
+.nm{font-size:19px;font-weight:700;margin-bottom:14px}
+.ib{background:linear-gradient(180deg,#fffaf0,#fff3da);border:1.5px solid #f6d58f;border-radius:16px;padding:16px 10px;font-family:"Space Grotesk","SF Mono",Menlo,monospace;font-weight:700;font-size:clamp(21px,6.4vw,26px);letter-spacing:1.6px;line-height:1.55;text-align:center;color:#0a1626;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.ib span{display:block}
+button,a.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px;font:700 15px inherit;font-family:inherit;cursor:pointer;text-decoration:none;width:100%}
+.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#10233b;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line)!important}
+.wa{background:#e9f9ef;color:#17803f}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin:4px 10px 20px;line-height:1.5}
+.biz{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 8px 28px rgba(10,22,38,.10)}
+.igl{width:54px;height:54px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.igl svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bt{flex:1;text-align:left;min-width:0}
+.bt b{display:block;font-size:17px;color:var(--navy)}
+.bt span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.ar{width:22px;height:22px;flex:none;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wal{background:linear-gradient(135deg,#25d366,#128c4a)!important}
+.biz{margin-bottom:14px}
+.ad{font-size:16px;font-weight:600;line-height:1.55;color:var(--navy);margin:2px 0 14px}
+.sm{font-size:15px!important}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<div id="list" style="display:contents"></div>
+<header class="hero">
+  <h1><span class="a">KARADENİZ OTO</span><span class="b">ELEKTRONİK</span></h1>
+</header>
+<main class="wrap">
+  <div class="ttl">Banka hesap bilgileri</div>
+  <div id="list"></div>
+  <p class="note">Havale / EFT yapmadan önce alıcı adını kontrol ediniz. Açıklama kısmına adınızı yazmanız yeterlidir.</p>
+  <div class="ttl">İletişim</div>
+  <a class="biz" href="https://wa.me/905365773160?text=Merhaba" target="_blank" rel="noopener">
+    <span class="igl wal"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9.2 8.8c.3 2.4 2.5 4.7 5 5.1l1.1-1.1-1.6-1-.8.6c-.7-.3-1.4-1-1.7-1.7l.6-.8-1-1.6z"/></svg></span>
+    <span class="bt"><b>WhatsApp</b><span>+90 536 577 31 60</span></span>
+    <svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a class="biz" href="https://www.instagram.com/karadenizotoelektronik/" target="_blank" rel="noopener">
+    <span class="igl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></span>
+    <span class="bt"><b>Karadeniz Oto Elektronik</b><span>@karadenizotoelektronik</span></span>
+    <svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <div class="card">
+    <div class="lb">Adres</div>
+    <div class="ad" id="ad"></div>
+    <div class="two"><button class="pri sm" id="cpad">Adresi kopyala</button><a class="btn sec" id="map" target="_blank" rel="noopener">Haritada aç</a></div>
+  </div>
+  <div class="foot">© Karadeniz Oto Elektronik</div>
+</main>
 <div class="toast" id="t"></div>
 <script>
 var ACC=[
  {iban:"TR76 0006 4000 0017 3060 5464 21",name:"Furkan Cem Çıkla",bank:"İş Bankası"},
  {iban:"TR41 0006 4000 0017 3060 3147 36",name:"Recep Çıkla",bank:"İş Bankası"}
 ];
-var COPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
-var DB='<svg style="width:40px;height:40px;color:#fff" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>';
-function all(a){return "IBAN: "+a.iban+"\nHesap sahibi: "+a.name+"\nBanka: "+a.bank}
+var CP='<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+var WA='<svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>';
+function fmt(v){var g=v.split(" ");return "<span>"+g.slice(0,4).join(" ")+"</span><span>"+g.slice(4).join(" ")+"</span>"}
+function all(a){return "Hesap sahibi: "+a.name+"\nBanka: "+a.bank+"\nIBAN: "+a.iban}
 var h="";
 ACC.forEach(function(a,i){
- h+='<div class="card"><div class="ic">'+DB+'</div><div class="lbl">IBAN bilgileri</div>'+
- '<div class="iban">'+a.iban+'</div>'+
- '<button class="main" data-i="'+i+'" data-k="iban">'+COPY+'IBAN’ı kopyala</button>'+
- '<div class="rows"><div class="row"><div><small>Hesap sahibi</small><span>'+a.name+'</span></div><button class="cp" aria-label="Kopyala" data-i="'+i+'" data-k="name">'+COPY+'</button></div>'+
- '<div class="row"><div><small>Banka</small><span>'+a.bank+'</span></div><button class="cp" aria-label="Kopyala" data-i="'+i+'" data-k="bank">'+COPY+'</button></div></div>'+
- '<a class="b out" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(all(a))+'">WhatsApp’ta paylaş</a>'+
- '<button class="out2" data-i="'+i+'" data-k="all">Tümünü kopyala</button></div>';
+ h+='<div class="card"><div class="top"><div class="bank"><span class="dot"></span>'+a.bank+'</div><span class="ok">Havale / EFT</span></div>'+
+ '<div class="lb">Hesap sahibi</div><div class="nm">'+a.name+'</div>'+
+ '<div class="ib">'+fmt(a.iban)+'</div>'+
+ '<button class="pri" data-i="'+i+'" data-k="iban">'+CP+'IBAN’ı kopyala</button>'+
+ '<div class="two"><button class="sec" data-i="'+i+'" data-k="all">'+CP+'Tümünü kopyala</button>'+
+ '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(all(a))+'">'+WA+'WhatsApp</a></div></div>';
 });
 document.getElementById("list").innerHTML=h;
 document.addEventListener("click",function(e){
  var b=e.target.closest("button[data-k]");if(!b)return;
  var a=ACC[b.dataset.i],k=b.dataset.k;
- cp(k==="all"?all(a):a[k],k==="iban"?"IBAN kopyalandı":k==="all"?"Tümü kopyalandı":"Kopyalandı");
+ cp(k==="all"?all(a):a.iban,k==="all"?"Tüm bilgiler kopyalandı":"IBAN kopyalandı");
 });
+var ADDR="Samsun/Tekkeköy Şabanoğlu Oğlu Mahallesi 71. Sokak No 44 Karadeniz Oto Elektronik";
+document.getElementById("ad").textContent=ADDR;
+document.getElementById("map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ADDR);
+document.getElementById("cpad").onclick=function(){cp(ADDR,"Adres kopyalandı")};
 function toast(m){var t=document.getElementById("t");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},1800)}
 function fb(s){var a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
 function cp(s,m){
